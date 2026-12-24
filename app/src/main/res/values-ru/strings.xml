@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenView</string>
+
+    <!-- Tabs -->
+    <string name="tab_overview">Обзор</string>
+    <string name="tab_files">Файлы</string>
+    <string name="tab_recents">Недавние</string>
+    <string name="tab_favorites">Избранное</string>
+
+    <!-- Actions -->
+    <string name="action_search">Поиск</string>
+    <string name="action_settings">Настройки</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_open_file">Открыть файл</string>
+    <string name="action_choose_file">Выбрать файл</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_rename">Переименовать</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_extract">Распаковать</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_create">Создать</string>
+    <string name="action_allow">Разрешить</string>
+    <string name="action_allow_access">Разрешить доступ</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close_search">Закрыть поиск</string>
+    <string name="action_new_folder">Новая папка</string>
+    <string name="action_sort">Сортировка</string>
+    <string name="action_open_external">Открыть в другом приложении</string>
+    <string name="action_add_favorite">В избранное</string>
+    <string name="action_remove_favorite">Убрать из избранного</string>
+    <string name="action_more">Действия</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Тема оформления</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="settings_system_colors">Цвета системы</string>
+    <string name="settings_hidden_files">Скрытые файлы</string>
+    <string name="settings_hidden_files_desc">Показывать файлы и папки с точкой</string>
+
+    <!-- Overview -->
+    <string name="storage_title">Память устройства</string>
+    <string name="storage_free">%1$s свободно</string>
+    <string name="storage_used_of">%1$s из %2$s</string>
+    <string name="categories_title">Категории</string>
+    <string name="access_banner_title">Доступ к файлам устройства</string>
+    <string name="access_banner_desc">Для встроенного проводника и сортировки по категориям требуется доступ ко всем файлам. Также можно открывать отдельные файлы через системный выбор.</string>
+    <string name="storage_root_label">Память</string>
+    <string name="folder_label">Папка</string>
+    <string name="items_count_short">%1$d эл.</string>
+
+    <!-- Categories -->
+    <string name="cat_pdf">PDF</string>
+    <string name="cat_word">Документы</string>
+    <string name="cat_sheet">Таблицы</string>
+    <string name="cat_slides">Презентации</string>
+    <string name="cat_archive">Архивы</string>
+    <string name="cat_book">Книги</string>
+    <string name="cat_text">Текст и код</string>
+    <string name="cat_image">Фото</string>
+    <string name="cat_media">Видео и аудио</string>
+    <string name="cat_other">Прочее</string>
+
+    <!-- Sort -->
+    <string name="sort_name">По имени</string>
+    <string name="sort_date">Сначала новые</string>
+    <string name="sort_size">По размеру</string>
+    <string name="sort_type">По типу</string>
+
+    <!-- Empty & Search states -->
+    <string name="search_hint">Поиск по файлам</string>
+    <string name="search_loading">Поиск файлов</string>
+    <string name="search_empty_title">Поиск по устройству</string>
+    <string name="search_empty_subtitle">Введите имя файла или расширение</string>
+    <string name="search_no_results_title">Ничего не найдено</string>
+    <string name="search_no_results_subtitle">Попробуйте другой запрос</string>
+    <string name="category_loading">Сканирование категории</string>
+    <string name="category_empty_title">Файлы не найдены</string>
+    <string name="category_empty_subtitle">В этой категории пока нет файлов на устройстве</string>
+    <string name="files_no_access_title">Нужен доступ к файлам</string>
+    <string name="files_no_access_subtitle">Разрешите доступ ко всем файлам для работы с папками или откройте документ через системный выбор</string>
+    <string name="files_loading">Чтение папки</string>
+    <string name="files_empty_title">Папка пуста</string>
+    <string name="files_empty_subtitle">Здесь нет файлов для отображения</string>
+    <string name="recents_empty_title">История пуста</string>
+    <string name="recents_empty_subtitle">Здесь появятся недавно открытые документы и архивы</string>
+    <string name="favorites_empty_title">Избранное пусто</string>
+    <string name="favorites_empty_subtitle">Отметьте нужные файлы звёздочкой для быстрого доступа</string>
+    <string name="archive_empty_title">Архив пуст</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_new_folder_title">Новая папка</string>
+    <string name="dialog_name_label">Название</string>
+    <string name="dialog_rename_title">Переименовать</string>
+    <string name="dialog_delete_title">Удалить файл?</string>
+    <string name="dialog_delete_message">«%1$s» будет удалён с устройства.</string>
+
+    <!-- Errors & Units -->
+    <string name="error_no_space">Недостаточно свободного места для распаковки архива</string>
+    <string name="error_corrupt_archive">Архив повреждён или не удалось прочитать файлы</string>
+    <string name="unit_b">Б</string>
+    <string name="unit_kb">КБ</string>
+    <string name="unit_mb">МБ</string>
+    <string name="unit_gb">ГБ</string>
+</resources>

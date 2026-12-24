@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:pivotX="54"
+        android:pivotY="54">
+        <!-- Offset back sheet representing multiple file formats -->
+        <path
+            android:fillColor="#DCE6F5"
+            android:pathData="M24,20h34v58h-34z" />
+        <!-- Front crisp white document sheet with folded corner -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M31,26h32l12,12v46h-44z" />
+        <!-- Folded top-right corner -->
+        <path
+            android:fillColor="#DCE6F5"
+            android:pathData="M63,26v12h12z" />
+        <!-- Minimal viewing aperture (4 L-brackets + center dot) -->
+        <path
+            android:fillColor="#2D5DA1"
+            android:pathData="M41,47h7v2.8h-4.2v4.2h-2.8z" />
+        <path
+            android:fillColor="#2D5DA1"
+            android:pathData="M65,47h-7v2.8h4.2v4.2h2.8z" />
+        <path
+            android:fillColor="#2D5DA1"
+            android:pathData="M41,71h7v-2.8h-4.2v-4.2h-2.8z" />
+        <path
+            android:fillColor="#2D5DA1"
+            android:pathData="M65,71h-7v-2.8h4.2v-4.2h2.8z" />
+        <path
+            android:fillColor="#2D5DA1"
+            android:pathData="M53,54a5,5 0,1 0,0.01 0z" />
+    </group>
+</vector>

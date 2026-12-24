@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OpenView" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F6F5F1</item>
+        <item name="android:statusBarColor">#F6F5F1</item>
+        <item name="android:navigationBarColor">#F6F5F1</item>
+    </style>
+</resources>

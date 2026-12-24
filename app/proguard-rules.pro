@@ -1,0 +1,6 @@
+-keepattributes *Annotation*
+-dontwarn org.apache.commons.compress.**
+-dontwarn com.github.junrar.**
+-dontwarn net.lingala.zip4j.**
+-keep class com.github.junrar.** { *; }
+-keep class org.tukaani.xz.** { *; }

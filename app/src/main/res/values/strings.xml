@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenView</string>
+
+    <!-- Tabs -->
+    <string name="tab_overview">Overview</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_recents">Recents</string>
+    <string name="tab_favorites">Favorites</string>
+
+    <!-- Actions -->
+    <string name="action_search">Search</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_open_file">Open file</string>
+    <string name="action_choose_file">Choose file</string>
+    <string name="action_share">Share</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_extract">Extract</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_create">Create</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_allow_access">Allow access</string>
+    <string name="action_back">Back</string>
+    <string name="action_close_search">Close search</string>
+    <string name="action_new_folder">New folder</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_open_external">Open in another app</string>
+    <string name="action_add_favorite">Add to favorites</string>
+    <string name="action_remove_favorite">Remove from favorites</string>
+    <string name="action_more">More actions</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_system_colors">System colors</string>
+    <string name="settings_hidden_files">Hidden files</string>
+    <string name="settings_hidden_files_desc">Show files and folders starting with a dot</string>
+
+    <!-- Overview -->
+    <string name="storage_title">Device storage</string>
+    <string name="storage_free">%1$s free</string>
+    <string name="storage_used_of">%1$s of %2$s</string>
+    <string name="categories_title">Categories</string>
+    <string name="access_banner_title">Access to device files</string>
+    <string name="access_banner_desc">All-files access enables the built-in folder browser and categories. You can also open individual files with the system picker.</string>
+    <string name="storage_root_label">Storage</string>
+    <string name="folder_label">Folder</string>
+    <string name="items_count_short">%1$d items</string>
+
+    <!-- Categories -->
+    <string name="cat_pdf">PDF</string>
+    <string name="cat_word">Documents</string>
+    <string name="cat_sheet">Spreadsheets</string>
+    <string name="cat_slides">Presentations</string>
+    <string name="cat_archive">Archives</string>
+    <string name="cat_book">Books</string>
+    <string name="cat_text">Text &amp; code</string>
+    <string name="cat_image">Photos</string>
+    <string name="cat_media">Video &amp; audio</string>
+    <string name="cat_other">Other</string>
+
+    <!-- Sort -->
+    <string name="sort_name">By name</string>
+    <string name="sort_date">Newest first</string>
+    <string name="sort_size">By size</string>
+    <string name="sort_type">By type</string>
+
+    <!-- Empty & Search states -->
+    <string name="search_hint">Search files</string>
+    <string name="search_loading">Searching files</string>
+    <string name="search_empty_title">Search device</string>
+    <string name="search_empty_subtitle">Enter a file name or extension</string>
+    <string name="search_no_results_title">Nothing found</string>
+    <string name="search_no_results_subtitle">Try a different query</string>
+    <string name="category_loading">Scanning category</string>
+    <string name="category_empty_title">No files found</string>
+    <string name="category_empty_subtitle">There are no files in this category on your device yet</string>
+    <string name="files_no_access_title">File access required</string>
+    <string name="files_no_access_subtitle">Allow all-files access to browse folders or open a file with the system picker</string>
+    <string name="files_loading">Reading folder</string>
+    <string name="files_empty_title">Folder is empty</string>
+    <string name="files_empty_subtitle">There are no files to display here</string>
+    <string name="recents_empty_title">No recent files</string>
+    <string name="recents_empty_subtitle">Recently opened documents and archives will appear here</string>
+    <string name="favorites_empty_title">No favorites</string>
+    <string name="favorites_empty_subtitle">Star important files for quick access</string>
+    <string name="archive_empty_title">Archive is empty</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_new_folder_title">New folder</string>
+    <string name="dialog_name_label">Name</string>
+    <string name="dialog_rename_title">Rename</string>
+    <string name="dialog_delete_title">Delete file?</string>
+    <string name="dialog_delete_message">“%1$s” will be removed from the device.</string>
+
+    <!-- Errors & Units -->
+    <string name="error_no_space">Not enough free storage space to extract this archive</string>
+    <string name="error_corrupt_archive">Archive is corrupted or cannot be read</string>
+    <string name="unit_b">B</string>
+    <string name="unit_kb">KB</string>
+    <string name="unit_mb">MB</string>
+    <string name="unit_gb">GB</string>
+</resources>
