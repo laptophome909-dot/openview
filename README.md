@@ -5,6 +5,10 @@
 <h1 align="center">OpenView</h1>
 
 <p align="center">
+  <strong>English</strong> · <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
   Offline-first Android file manager and universal document viewer built with Kotlin, Jetpack Compose, and Material Design 3.
 </p>
 
