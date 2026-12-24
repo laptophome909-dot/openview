@@ -208,7 +208,7 @@ fun SpreadsheetViewer(
 
                     // Rows
                     LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        itemsIndexed(sheet.rows) { r, row ->
+                        itemsIndexed(sheet.rows, key = { r, _ -> r }) { r, row ->
                             Row(
                                 modifier = Modifier.background(
                                     if (r == 0) MaterialTheme.colorScheme.surfaceContainerLow

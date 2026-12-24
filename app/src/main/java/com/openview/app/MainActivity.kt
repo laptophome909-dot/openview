@@ -12,6 +12,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -554,149 +562,155 @@ private fun OpenViewRoot(
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
                     HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant)
 
-                    when {
-                        searchMode -> {
-                            when {
-                                state.isSearching -> LoadingStateView(stringResource(R.string.search_loading))
-                                state.searchQuery.isBlank() -> EmptyStateView(
-                                    icon = Icons.Outlined.Search,
-                                    title = stringResource(R.string.search_empty_title),
-                                    subtitle = stringResource(R.string.search_empty_subtitle)
-                                )
-                                state.searchResults.isEmpty() -> EmptyStateView(
-                                    icon = Icons.Outlined.Search,
-                                    title = stringResource(R.string.search_no_results_title),
-                                    subtitle = stringResource(R.string.search_no_results_subtitle)
-                                )
-                                else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
-                                    items(state.searchResults, key = { it.path }) { item ->
-                                        FileListRow(
-                                            item = item,
-                                            isFavorite = item.path in state.favorites,
-                                            onClick = {
-                                                if (item.isDirectory) {
-                                                    searchMode = false
-                                                    currentTab = AppTab.FILES
-                                                }
-                                                viewModel.openFile(item)
-                                            },
-                                            onMoreClick = { actionItem = item }
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        state.activeCategory != null -> {
-                            when {
-                                !state.hasAllFilesAccess -> EmptyStateView(
-                                    icon = Icons.Outlined.Folder,
-                                    title = stringResource(R.string.files_no_access_title),
-                                    subtitle = stringResource(R.string.files_no_access_subtitle),
-                                    actionLabel = stringResource(R.string.action_allow),
-                                    onAction = requestAllFiles
-                                )
-                                state.isCategoryLoading -> LoadingStateView(stringResource(R.string.category_loading))
-                                state.categoryFiles.isEmpty() -> EmptyStateView(
-                                    icon = Icons.Outlined.Folder,
-                                    title = stringResource(R.string.category_empty_title),
-                                    subtitle = stringResource(R.string.category_empty_subtitle)
-                                )
-                                else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
-                                    items(state.categoryFiles, key = { it.path }) { item ->
-                                        FileListRow(
-                                            item = item,
-                                            isFavorite = item.path in state.favorites,
-                                            onClick = { viewModel.openFile(item) },
-                                            onMoreClick = { actionItem = item }
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        currentTab == AppTab.OVERVIEW -> OverviewScreen(
-                            state = state,
-                            onRequestAllFilesAccess = requestAllFiles,
-                            onPickSystemFile = { openDocLauncher.launch(arrayOf("*/*")) },
-                            onCategoryClick = { viewModel.openCategory(it) },
-                            onOpenFile = { viewModel.openFile(it) },
-                            onFileMore = { actionItem = it }
-                        )
-
-                        currentTab == AppTab.FILES -> FilesScreen(
-                            state = state,
-                            rootPath = viewModel.repo.rootDirectory().absolutePath,
-                            onRequestAllFilesAccess = requestAllFiles,
-                            onPickSystemFile = { openDocLauncher.launch(arrayOf("*/*")) },
-                            onNavigateToDir = { viewModel.loadDirectory(it) },
-                            onSortChange = { viewModel.setSortOrder(it) },
-                            onCreateFolderClick = { showCreateFolder = true },
-                            onOpenFile = { viewModel.openFile(it) },
-                            onFileMore = { actionItem = it }
-                        )
-
-                        currentTab == AppTab.RECENTS -> {
-                            if (state.recents.isEmpty()) {
-                                EmptyStateView(
-                                    icon = Icons.Outlined.History,
-                                    title = stringResource(R.string.recents_empty_title),
-                                    subtitle = stringResource(R.string.recents_empty_subtitle)
-                                )
-                            } else {
-                                val itemsList = state.recents.map { entry ->
-                                    val f = File(entry.path)
-                                    FileItem(
-                                        path = entry.path,
-                                        name = entry.name,
-                                        isDirectory = false,
-                                        sizeBytes = if (f.exists()) f.length() else entry.sizeBytes,
-                                        lastModified = entry.openedAt,
-                                        contentUriString = entry.contentUriString
+                    // Smooth tab & view transitions (restrained M3 fade + gentle slide)
+                    val contentKey = when {
+                        searchMode -> "search"
+                        state.activeCategory != null -> "cat_${state.activeCategory.name}"
+                        else -> "tab_${currentTab.name}"
+                    }
+                    AnimatedContent(
+                        targetState = contentKey,
+                        transitionSpec = {
+                            val enteringTab = targetState.startsWith("tab_")
+                            val exitingTab = initialState.startsWith("tab_")
+                            if (enteringTab && exitingTab) {
+                                val fromIdx = AppTab.entries.indexOfFirst { "tab_${it.name}" == initialState }.coerceAtLeast(0)
+                                val toIdx = AppTab.entries.indexOfFirst { "tab_${it.name}" == targetState }.coerceAtLeast(0)
+                                val dir = if (toIdx >= fromIdx) 1 else -1
+                                (fadeIn(tween(180, easing = FastOutSlowInEasing)) +
+                                    slideInHorizontally(tween(200, easing = FastOutSlowInEasing)) { it / 16 * dir })
+                                    .togetherWith(
+                                        fadeOut(tween(140, easing = FastOutSlowInEasing)) +
+                                            slideOutHorizontally(tween(180, easing = FastOutSlowInEasing)) { -it / 16 * dir }
                                     )
-                                }
-                                LazyColumn(modifier = Modifier.fillMaxSize()) {
-                                    items(itemsList, key = { it.path }) { item ->
-                                        FileListRow(
-                                            item = item,
-                                            isFavorite = item.path in state.favorites,
-                                            onClick = { viewModel.openFile(item) },
-                                            onMoreClick = { actionItem = item }
-                                        )
+                            } else {
+                                fadeIn(tween(180, easing = FastOutSlowInEasing))
+                                    .togetherWith(fadeOut(tween(140, easing = FastOutSlowInEasing)))
+                            }
+                        },
+                        label = "mainContentTransition",
+                        modifier = Modifier.weight(1f).fillMaxWidth()
+                    ) { key ->
+                        when {
+                            key == "search" -> {
+                                when {
+                                    state.isSearching -> LoadingStateView(stringResource(R.string.search_loading))
+                                    state.searchQuery.isBlank() -> EmptyStateView(
+                                        icon = Icons.Outlined.Search,
+                                        title = stringResource(R.string.search_empty_title),
+                                        subtitle = stringResource(R.string.search_empty_subtitle)
+                                    )
+                                    state.searchResults.isEmpty() -> EmptyStateView(
+                                        icon = Icons.Outlined.Search,
+                                        title = stringResource(R.string.search_no_results_title),
+                                        subtitle = stringResource(R.string.search_no_results_subtitle)
+                                    )
+                                    else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                        items(state.searchResults, key = { it.path }, contentType = { "file_row" }) { item ->
+                                            FileListRow(
+                                                item = item,
+                                                isFavorite = item.path in state.favorites,
+                                                onClick = {
+                                                    if (item.isDirectory) {
+                                                        searchMode = false
+                                                        currentTab = AppTab.FILES
+                                                    }
+                                                    viewModel.openFile(item)
+                                                },
+                                                onMoreClick = { actionItem = item }
+                                            )
+                                        }
                                     }
                                 }
                             }
-                        }
 
-                        currentTab == AppTab.FAVORITES -> {
-                            val favItems = state.favorites.mapNotNull { path ->
-                                val f = File(path)
-                                if (f.exists()) {
-                                    FileItem(
-                                        path = f.absolutePath,
-                                        name = f.name,
-                                        isDirectory = f.isDirectory,
-                                        sizeBytes = if (f.isFile) f.length() else 0L,
-                                        lastModified = f.lastModified()
+                            key.startsWith("cat_") -> {
+                                when {
+                                    !state.hasAllFilesAccess -> EmptyStateView(
+                                        icon = Icons.Outlined.Folder,
+                                        title = stringResource(R.string.files_no_access_title),
+                                        subtitle = stringResource(R.string.files_no_access_subtitle),
+                                        actionLabel = stringResource(R.string.action_allow),
+                                        onAction = requestAllFiles
                                     )
-                                } else null
-                            }.sortedBy { it.name.lowercase() }
+                                    state.isCategoryLoading -> LoadingStateView(stringResource(R.string.category_loading))
+                                    state.categoryFiles.isEmpty() -> EmptyStateView(
+                                        icon = Icons.Outlined.Folder,
+                                        title = stringResource(R.string.category_empty_title),
+                                        subtitle = stringResource(R.string.category_empty_subtitle)
+                                    )
+                                    else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                        items(state.categoryFiles, key = { it.path }, contentType = { "file_row" }) { item ->
+                                            FileListRow(
+                                                item = item,
+                                                isFavorite = item.path in state.favorites,
+                                                onClick = { viewModel.openFile(item) },
+                                                onMoreClick = { actionItem = item }
+                                            )
+                                        }
+                                    }
+                                }
+                            }
 
-                            if (favItems.isEmpty()) {
-                                EmptyStateView(
-                                    icon = Icons.Outlined.StarBorder,
-                                    title = stringResource(R.string.favorites_empty_title),
-                                    subtitle = stringResource(R.string.favorites_empty_subtitle)
-                                )
-                            } else {
-                                LazyColumn(modifier = Modifier.fillMaxSize()) {
-                                    items(favItems, key = { it.path }) { item ->
-                                        FileListRow(
-                                            item = item,
-                                            isFavorite = true,
-                                            onClick = { viewModel.openFile(item) },
-                                            onMoreClick = { actionItem = item }
-                                        )
+                            key == "tab_OVERVIEW" -> OverviewScreen(
+                                state = state,
+                                onRequestAllFilesAccess = requestAllFiles,
+                                onPickSystemFile = { openDocLauncher.launch(arrayOf("*/*")) },
+                                onCategoryClick = { viewModel.openCategory(it) },
+                                onOpenFile = { viewModel.openFile(it) },
+                                onFileMore = { actionItem = it }
+                            )
+
+                            key == "tab_FILES" -> FilesScreen(
+                                state = state,
+                                rootPath = viewModel.repo.rootDirectory().absolutePath,
+                                onRequestAllFilesAccess = requestAllFiles,
+                                onPickSystemFile = { openDocLauncher.launch(arrayOf("*/*")) },
+                                onNavigateToDir = { viewModel.loadDirectory(it) },
+                                onSortChange = { viewModel.setSortOrder(it) },
+                                onCreateFolderClick = { showCreateFolder = true },
+                                onOpenFile = { viewModel.openFile(it) },
+                                onFileMore = { actionItem = it }
+                            )
+
+                            key == "tab_RECENTS" -> {
+                                if (state.recentItems.isEmpty()) {
+                                    EmptyStateView(
+                                        icon = Icons.Outlined.History,
+                                        title = stringResource(R.string.recents_empty_title),
+                                        subtitle = stringResource(R.string.recents_empty_subtitle)
+                                    )
+                                } else {
+                                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                        items(state.recentItems, key = { it.path }, contentType = { "file_row" }) { item ->
+                                            FileListRow(
+                                                item = item,
+                                                isFavorite = item.path in state.favorites,
+                                                onClick = { viewModel.openFile(item) },
+                                                onMoreClick = { actionItem = item }
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            key == "tab_FAVORITES" -> {
+                                if (state.favoriteItems.isEmpty()) {
+                                    EmptyStateView(
+                                        icon = Icons.Outlined.StarBorder,
+                                        title = stringResource(R.string.favorites_empty_title),
+                                        subtitle = stringResource(R.string.favorites_empty_subtitle)
+                                    )
+                                } else {
+                                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                        items(state.favoriteItems, key = { it.path }, contentType = { "file_row" }) { item ->
+                                            FileListRow(
+                                                item = item,
+                                                isFavorite = true,
+                                                onClick = { viewModel.openFile(item) },
+                                                onMoreClick = { actionItem = item }
+                                            )
+                                        }
                                     }
                                 }
                             }

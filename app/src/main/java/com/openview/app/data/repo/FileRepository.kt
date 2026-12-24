@@ -60,7 +60,7 @@ class FileRepository(private val context: Context) {
                 sizeBytes = if (file.isFile) file.length() else 0L,
                 lastModified = file.lastModified(),
                 childCount = if (file.isDirectory) {
-                    file.listFiles()?.count { showHidden || !it.name.startsWith(".") } ?: 0
+                    file.list()?.count { showHidden || !it.startsWith(".") } ?: 0
                 } else 0
             )
         }

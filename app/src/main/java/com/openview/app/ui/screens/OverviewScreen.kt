@@ -1,8 +1,13 @@
 package com.openview.app.ui.screens
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,9 +36,12 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -210,14 +218,29 @@ fun OverviewScreen(
                 rowCats.forEach { cat ->
                     val count = state.categoryCounts[cat] ?: 0
                     val dotColor = cat.indexColor(isDark)
+                    val tileInteraction = remember { MutableInteractionSource() }
+                    val tilePressed by tileInteraction.collectIsPressedAsState()
+                    val tileScale by animateFloatAsState(
+                        targetValue = if (tilePressed) 0.96f else 1f,
+                        animationSpec = tween(durationMillis = 120, easing = FastOutSlowInEasing),
+                        label = "catTilePress"
+                    )
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier
                             .weight(1f)
+                            .graphicsLayer {
+                                scaleX = tileScale
+                                scaleY = tileScale
+                            }
                             .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(10.dp))
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable { onCategoryClick(cat) }
+                            .clickable(
+                                interactionSource = tileInteraction,
+                                indication = androidx.compose.material3.ripple(),
+                                onClick = { onCategoryClick(cat) }
+                            )
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Row(
@@ -258,9 +281,9 @@ fun OverviewScreen(
             }
         }
 
-        // Recent files preview
-        if (state.recents.isNotEmpty()) {
-            item {
+        // Recent files preview (prebuilt off the UI thread)
+        if (state.recentItems.isNotEmpty()) {
+            item(key = "recents_header") {
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = stringResource(R.string.tab_recents),
@@ -269,18 +292,7 @@ fun OverviewScreen(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                 )
             }
-            val recentItems = state.recents.take(6).map { entry ->
-                val f = File(entry.path)
-                FileItem(
-                    path = entry.path,
-                    name = entry.name,
-                    isDirectory = false,
-                    sizeBytes = if (f.exists()) f.length() else entry.sizeBytes,
-                    lastModified = entry.openedAt,
-                    contentUriString = entry.contentUriString
-                )
-            }
-            items(recentItems, key = { it.path }) { item ->
+            items(state.recentItems.take(6), key = { it.path }, contentType = { "file_row" }) { item ->
                 FileListRow(
                     item = item,
                     isFavorite = item.path in state.favorites,

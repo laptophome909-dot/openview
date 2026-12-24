@@ -39,7 +39,9 @@ data class MainUiState(
     val searchResults: List<FileItem> = emptyList(),
     val isSearching: Boolean = false,
     val recents: List<RecentEntry> = emptyList(),
+    val recentItems: List<FileItem> = emptyList(),
     val favorites: Set<String> = emptySet(),
+    val favoriteItems: List<FileItem> = emptyList(),
     val viewerStack: List<FileItem> = emptyList()
 ) {
     val activeViewerItem: FileItem?
@@ -66,24 +68,65 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     )
     val state: StateFlow<MainUiState> = _state.asStateFlow()
 
+    private var lastCategoryScanMs: Long = 0L
+
     init {
-        refreshAccessAndData()
+        refreshAccessAndData(forceRescan = true)
     }
 
-    fun refreshAccessAndData() {
+    fun refreshAccessAndData(forceRescan: Boolean = false) {
         val granted = repo.hasAllFilesAccess()
         _state.update {
             it.copy(
                 hasAllFilesAccess = granted,
-                storageSummary = repo.getStorageSummary()
+                storageSummary = if (forceRescan || it.storageSummary.totalBytes == 0L) repo.getStorageSummary() else it.storageSummary
             )
         }
+        rebuildDerivedListsAsync()
         if (granted) {
-            loadDirectory(File(_state.value.currentDirPath))
-            viewModelScope.launch {
-                val counts = repo.scanCategoryCounts(_state.value.showHiddenFiles)
-                _state.update { it.copy(categoryCounts = counts) }
+            if (forceRescan || _state.value.directoryFiles.isEmpty()) {
+                loadDirectory(File(_state.value.currentDirPath))
             }
+            val now = System.currentTimeMillis()
+            if (forceRescan || _state.value.categoryCounts.isEmpty() || now - lastCategoryScanMs > 60_000L) {
+                lastCategoryScanMs = now
+                viewModelScope.launch {
+                    val counts = repo.scanCategoryCounts(_state.value.showHiddenFiles)
+                    _state.update { it.copy(categoryCounts = counts) }
+                }
+            }
+        }
+    }
+
+    private fun rebuildDerivedListsAsync() {
+        val recentsSnap = _state.value.recents
+        val favsSnap = _state.value.favorites
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val builtRecents = recentsSnap.map { entry ->
+                val f = File(entry.path)
+                val size = if (f.exists()) f.length() else entry.sizeBytes
+                FileItem(
+                    path = entry.path,
+                    name = entry.name,
+                    isDirectory = false,
+                    sizeBytes = size,
+                    lastModified = entry.openedAt,
+                    contentUriString = entry.contentUriString
+                )
+            }
+            val builtFavs = favsSnap.mapNotNull { path ->
+                val f = File(path)
+                if (f.exists()) {
+                    FileItem(
+                        path = f.absolutePath,
+                        name = f.name,
+                        isDirectory = f.isDirectory,
+                        sizeBytes = if (f.isFile) f.length() else 0L,
+                        lastModified = f.lastModified()
+                    )
+                } else null
+            }.sortedBy { it.name.lowercase() }
+            _state.update { it.copy(recentItems = builtRecents, favoriteItems = builtFavs) }
         }
     }
 
@@ -153,6 +196,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 viewerStack = it.viewerStack + item
             )
         }
+        rebuildDerivedListsAsync()
     }
 
     fun openNestedFile(item: FileItem) {
@@ -180,11 +224,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleFavorite(path: String) {
         val updated = prefs.toggleFavorite(path)
         _state.update { it.copy(favorites = updated) }
+        rebuildDerivedListsAsync()
     }
 
     fun clearRecents() {
         prefs.clearRecents()
-        _state.update { it.copy(recents = emptyList()) }
+        _state.update { it.copy(recents = emptyList(), recentItems = emptyList()) }
     }
 
     fun completeOnboarding() {
