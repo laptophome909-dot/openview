@@ -3,38 +3,38 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Combined bounds: X=[28.5..79.5] (center 54.0), Y=[22..86] (center 54.0) -->
     <group
-        android:scaleX="0.62"
-        android:scaleY="0.62"
+        android:scaleX="0.64"
+        android:scaleY="0.64"
         android:pivotX="54"
         android:pivotY="54">
-        <!-- Offset back sheet representing multiple file formats -->
+        <!-- Offset back sheet -->
         <path
             android:fillColor="#DCE6F5"
-            android:pathData="M24,20h34v58h-34z" />
-        <!-- Front crisp white document sheet with folded corner -->
+            android:pathData="M28.5,22h34v58h-34z" />
+        <!-- Front white sheet with folded top-right corner -->
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M31,26h32l12,12v46h-44z" />
-        <!-- Folded top-right corner -->
+            android:pathData="M35.5,28h32l12,12v46h-44z" />
         <path
             android:fillColor="#DCE6F5"
-            android:pathData="M63,26v12h12z" />
-        <!-- Minimal viewing aperture (4 L-brackets + center dot) -->
+            android:pathData="M67.5,28v12h12z" />
+        <!-- Viewfinder aperture strictly centered inside front sheet at (57.5, 57.0) -->
         <path
             android:fillColor="#2D5DA1"
-            android:pathData="M41,47h7v2.8h-4.2v4.2h-2.8z" />
+            android:pathData="M45.5,45h7v2.8h-4.2v4.2h-2.8z" />
         <path
             android:fillColor="#2D5DA1"
-            android:pathData="M65,47h-7v2.8h4.2v4.2h2.8z" />
+            android:pathData="M69.5,45h-7v2.8h4.2v4.2h2.8z" />
         <path
             android:fillColor="#2D5DA1"
-            android:pathData="M41,71h7v-2.8h-4.2v-4.2h-2.8z" />
+            android:pathData="M45.5,69h7v-2.8h-4.2v-4.2h-2.8z" />
         <path
             android:fillColor="#2D5DA1"
-            android:pathData="M65,71h-7v-2.8h4.2v-4.2h2.8z" />
+            android:pathData="M69.5,69h-7v-2.8h4.2v-4.2h2.8z" />
         <path
             android:fillColor="#2D5DA1"
-            android:pathData="M53,54a5,5 0,1 0,0.01 0z" />
+            android:pathData="M57.5,52.5a4.5,4.5 0,1 0,0.01 0z" />
     </group>
 </vector>

@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 data class MainUiState(
+    val onboardingDone: Boolean = true,
     val hasAllFilesAccess: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = false,
@@ -51,6 +52,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _state = MutableStateFlow(
         MainUiState(
+            onboardingDone = prefs.isOnboardingDone(),
             hasAllFilesAccess = repo.hasAllFilesAccess(),
             themeMode = prefs.getThemeMode(),
             dynamicColor = prefs.getDynamicColor(),
@@ -183,6 +185,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun clearRecents() {
         prefs.clearRecents()
         _state.update { it.copy(recents = emptyList()) }
+    }
+
+    fun completeOnboarding() {
+        prefs.setOnboardingDone(true)
+        _state.update { it.copy(onboardingDone = true) }
     }
 
     fun setThemeMode(mode: ThemeMode) {

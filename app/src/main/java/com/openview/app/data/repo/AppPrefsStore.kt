@@ -12,6 +12,12 @@ class AppPrefsStore(context: Context) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences("openview_prefs", Context.MODE_PRIVATE)
 
+    fun isOnboardingDone(): Boolean = prefs.getBoolean(KEY_ONBOARDING_DONE, false)
+
+    fun setOnboardingDone(done: Boolean) {
+        prefs.edit().putBoolean(KEY_ONBOARDING_DONE, done).apply()
+    }
+
     fun getThemeMode(): ThemeMode {
         val raw = prefs.getString(KEY_THEME, ThemeMode.SYSTEM.name) ?: ThemeMode.SYSTEM.name
         return runCatching { ThemeMode.valueOf(raw) }.getOrDefault(ThemeMode.SYSTEM)
@@ -116,6 +122,7 @@ class AppPrefsStore(context: Context) {
     }
 
     companion object {
+        private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_THEME = "theme_mode"
         private const val KEY_DYNAMIC_COLOR = "dynamic_color"
         private const val KEY_SHOW_HIDDEN = "show_hidden"

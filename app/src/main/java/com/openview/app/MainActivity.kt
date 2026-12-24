@@ -88,6 +88,7 @@ import com.openview.app.ui.components.LoadingStateView
 import com.openview.app.ui.screens.FilesScreen
 import com.openview.app.ui.screens.MainUiState
 import com.openview.app.ui.screens.MainViewModel
+import com.openview.app.ui.screens.OnboardingScreen
 import com.openview.app.ui.screens.OverviewScreen
 import com.openview.app.ui.theme.OpenViewTheme
 import com.openview.app.ui.theme.TabularMetaStyle
@@ -173,6 +174,19 @@ private fun OpenViewRoot(
                 context.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
             }
         }
+    }
+
+    // First-launch onboarding tutorial
+    if (!state.onboardingDone && state.activeViewerItem == null) {
+        OnboardingScreen(
+            themeMode = state.themeMode,
+            dynamicColor = state.dynamicColor,
+            onThemeModeChange = { viewModel.setThemeMode(it) },
+            onDynamicColorChange = { viewModel.setDynamicColor(it) },
+            onRequestAllFilesAccess = requestAllFiles,
+            onFinish = { viewModel.completeOnboarding() }
+        )
+        return
     }
 
     // Viewer overlay takes priority

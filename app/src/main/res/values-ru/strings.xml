@@ -106,4 +106,16 @@
     <string name="unit_kb">КБ</string>
     <string name="unit_mb">МБ</string>
     <string name="unit_gb">ГБ</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_done">Начать</string>
+    <string name="onboarding_p1_title">Один просмотрщик для всех файлов</string>
+    <string name="onboarding_p1_subtitle">Открывайте документы, таблицы, презентации, архивы, книги и код полностью офлайн.</string>
+    <string name="onboarding_p2_title">Выберите оформление</string>
+    <string name="onboarding_p2_subtitle">Тему всегда можно переключить позже в настройках.</string>
+    <string name="onboarding_p3_title">Доступ к файлам устройства</string>
+    <string name="onboarding_p3_subtitle">Доступ ко всем файлам включает встроенный проводник и категории. Без него можно открывать файлы через системный выбор.</string>
+    <string name="onboarding_manual_mode">Открывать файлы вручную</string>
 </resources>

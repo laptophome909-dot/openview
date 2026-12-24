@@ -106,4 +106,16 @@
     <string name="unit_kb">KB</string>
     <string name="unit_mb">MB</string>
     <string name="unit_gb">GB</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_done">Start</string>
+    <string name="onboarding_p1_title">One viewer for your files</string>
+    <string name="onboarding_p1_subtitle">Open documents, spreadsheets, slides, archives, books, and code offline.</string>
+    <string name="onboarding_p2_title">Choose your appearance</string>
+    <string name="onboarding_p2_subtitle">You can change the theme anytime in Settings.</string>
+    <string name="onboarding_p3_title">Access to device files</string>
+    <string name="onboarding_p3_subtitle">All-files access enables the built-in folder browser and automatic categories. Without it, you can still open files via the system picker.</string>
+    <string name="onboarding_manual_mode">Open files manually</string>
 </resources>
